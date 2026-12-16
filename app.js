@@ -21,6 +21,10 @@
   const heroPhone = document.getElementById("heroPhone");
   const heroAddress = document.getElementById("heroAddress");
 
+  const statCertificates = document.getElementById("statCertificates");
+  const statInternships = document.getElementById("statInternships");
+  const statOthers = document.getElementById("statOthers");
+
   const searchInput = document.getElementById("searchInput");
   const filterType = document.getElementById("filterType");
   const filterYear = document.getElementById("filterYear");
@@ -160,7 +164,63 @@
     modalDocBody.innerHTML = "";
   }
 
+  function updateStatsCards() {
+    let certCount = 0;
+    let internCount = 0;
+    let otherCount = 0;
+
+    allDocuments.forEach((item) => {
+      if (item.jenisDokumen === "Sertifikat") {
+        certCount += 1;
+      } else if (item.jenisDokumen === "Magang") {
+        internCount += 1;
+      } else {
+        otherCount += 1;
+      }
+    });
+
+    statCertificates.textContent = String(certCount);
+    statInternships.textContent = String(internCount);
+    statOthers.textContent = String(otherCount);
+  }
+
+  function renderEmptyState(mode) {
+    if (mode === "no-data") {
+      docGroupsContainer.innerHTML = `
+        <div class="empty-state empty-state-rich">
+          <div class="empty-illustration" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="10" y="10" width="44" height="44" rx="10" fill="#eef2ff" stroke="#c7d2fe" />
+              <circle cx="32" cy="27" r="7" stroke="#4f46e5" fill="#ffffff" />
+              <path d="M35.8 32.8 38 44l-6-3.2L26 44l2.2-11.2" stroke="#4f46e5" stroke-linecap="round" stroke-linejoin="round" />
+              <line x1="20" y1="49" x2="44" y2="49" stroke="#a5b4fc" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Belum Ada Dokumen Portofolio</h3>
+          <p>Unggah sertifikat, pengalaman magang, pelatihan, atau penghargaan Anda untuk langsung tertata rapi per tahun.</p>
+          <a href="/form.html" class="btn btn-primary btn-sm no-print">+ Tambah Dokumen Pertama</a>
+        </div>
+      `;
+      return;
+    }
+
+    docGroupsContainer.innerHTML = `
+      <div class="empty-state empty-state-rich">
+        <div class="empty-illustration" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="29" cy="29" r="14" fill="#eef2ff" stroke="#6366f1" />
+            <line x1="39.5" y1="39.5" x2="52" y2="52" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" />
+            <line x1="24" y1="29" x2="34" y2="29" stroke="#4f46e5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h3>Tidak Ditemukan Hasil yang Cocok</h3>
+        <p>Coba ubah kata kunci pencarian atau atur ulang filter jenis dokumen dan tahun terbit.</p>
+      </div>
+    `;
+  }
+
   function renderDocuments() {
+    updateStatsCards();
     populateYearFilter();
 
     const query = searchInput.value.trim().toLowerCase();
@@ -188,15 +248,13 @@
 
     if (allDocuments.length === 0) {
       docResultSummary.textContent = "Belum ada sertifikat, magang, atau dokumen tersimpan.";
-      docGroupsContainer.innerHTML =
-        '<div class="empty-state"><p>Belum ada data dokumen. Klik <strong>Edit / Tambah Data</strong> untuk mulai menambahkan sertifikat atau pengalaman magang.</p></div>';
+      renderEmptyState("no-data");
       return;
     }
 
     if (filtered.length === 0) {
       docResultSummary.textContent = `0 dari ${allDocuments.length} item cocok dengan filter.`;
-      docGroupsContainer.innerHTML =
-        '<div class="empty-state"><p>Tidak ada dokumen yang cocok dengan kata kunci atau filter yang dipilih.</p></div>';
+      renderEmptyState("no-match");
       return;
     }
 

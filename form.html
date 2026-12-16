@@ -3,28 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Input Data Diri &amp; Dokumen — My Profile</title>
+  <title>Kelola Data Diri &amp; Dokumen — My Profile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="page-shell">
-    <header class="page-header">
+    <header class="page-header form-page-hero">
       <div>
-        <span class="badge">Form Input Awal</span>
+        <span class="badge">Workspace Input</span>
         <h1>Kelola Data Diri &amp; Dokumen</h1>
         <p class="subtitle">
-          Isi data diri, unggah foto profil, dan tambahkan sertifikat atau pengalaman magang ke penyimpanan lokal server.
+          Perbarui biodata profil Anda dan unggah sertifikat atau pengalaman magang dengan pengisian otomatis cerdas.
         </p>
       </div>
       <div class="header-actions">
-        <a href="/api/backup" class="btn btn-ghost">Unduh Cadangan JSON</a>
-        <a href="/" class="btn btn-primary">Lihat Halaman Profil &rarr;</a>
+        <a href="/api/backup" class="btn btn-ghost" download>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Cadangan JSON</span>
+        </a>
+        <a href="/" class="btn btn-primary">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span>Lihat Halaman Profil</span>
+        </a>
       </div>
     </header>
 
@@ -32,9 +45,17 @@
       <!-- Form 1: Data Diri & Foto Profil -->
       <section class="card form-card" aria-labelledby="profile-form-heading">
         <div class="doc-form-header">
-          <div>
-            <span class="badge">Bagian 1</span>
-            <h2 id="profile-form-heading">Form Data Diri &amp; Foto Profil</h2>
+          <div class="section-heading-with-icon">
+            <div class="section-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <div>
+              <span class="badge">Bagian 1</span>
+              <h2 id="profile-form-heading">Form Data Diri &amp; Foto Profil</h2>
+            </div>
           </div>
           <span class="save-status" id="profileServerStatus" aria-live="polite">Memuat data...</span>
         </div>
@@ -70,8 +91,8 @@
               </div>
 
               <div class="photo-controls">
-                <p class="drop-hint">Seret &amp; lepas foto di sini, atau pilih file dari perangkat.</p>
-                <p class="field-help">Format: <strong>.jpg, .png, .webp</strong> (maks. 2 MB) &rarr; <code>uploads/photo</code></p>
+                <p class="drop-hint">Seret &amp; lepas foto di sini, atau pilih dari perangkat.</p>
+                <p class="field-help">Format: <strong>.jpg, .png, .webp</strong> (maks. 2 MB)</p>
                 <div class="photo-buttons">
                   <label for="photoInput" class="btn btn-outline btn-sm">Pilih Foto</label>
                   <button type="button" id="btnRemovePhoto" class="btn btn-danger-ghost btn-sm" hidden>
@@ -217,7 +238,7 @@
           </div>
 
           <div class="form-footer">
-            <span class="field-help">Tersimpan ke database SQLite (<code>data/profile.db</code>)</span>
+            <span class="field-help">Tersimpan ke database SQLite</span>
             <button type="submit" id="btnSaveProfile" class="btn btn-primary">Simpan Data Diri</button>
           </div>
         </form>
@@ -227,9 +248,17 @@
       <div class="form-side-stack">
         <section class="card form-card" aria-labelledby="doc-form-heading">
           <div class="doc-form-header">
-            <div>
-              <span class="badge">Bagian 2</span>
-              <h2 id="doc-form-heading">Tambah Sertifikat / Magang / Dokumen</h2>
+            <div class="section-heading-with-icon">
+              <div class="section-icon-box icon-emerald" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="8" r="6" />
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                </svg>
+              </div>
+              <div>
+                <span class="badge">Bagian 2</span>
+                <h2 id="doc-form-heading">Tambah Sertifikat / Magang / Dokumen</h2>
+              </div>
             </div>
           </div>
 
@@ -261,10 +290,17 @@
                   </div>
 
                   <div class="doc-drop-prompt" id="docDropPrompt">
+                    <div class="upload-cloud-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
+                      </svg>
+                    </div>
                     <p class="drop-hint">
                       Seret &amp; lepas file sertifikat di sini — seluruh isian di bawah akan terisi otomatis.
                     </p>
-                    <p class="field-help">Format: <strong>.pdf, .jpg, .png</strong> (maks. 10 MB) &rarr; <code>uploads/documents</code></p>
+                    <p class="field-help">Format: <strong>.pdf, .jpg, .png</strong> (maks. 10 MB)</p>
                     <label for="docFileInput" class="btn btn-outline btn-sm">Pilih File Dokumen</label>
                   </div>
 
@@ -368,7 +404,7 @@
             </div>
 
             <div class="form-footer">
-              <span class="field-help">Tersimpan ke database SQLite (<code>data/profile.db</code>)</span>
+              <span class="field-help">Tersimpan ke database SQLite</span>
               <button type="submit" id="btnAddDoc" class="btn btn-primary">Tambah Dokumen</button>
             </div>
           </form>
@@ -381,7 +417,7 @@
               <h2 id="saved-docs-heading">Dokumen Tersimpan</h2>
               <p class="field-help" id="savedDocsSummary">Memuat daftar dokumen...</p>
             </div>
-            <a href="/" class="btn btn-secondary btn-sm">Buka Pencarian &amp; Cetak</a>
+            <a href="/" class="btn btn-secondary btn-sm">Buka Portofolio</a>
           </div>
           <div id="savedDocsList" class="saved-docs-compact"></div>
         </section>
