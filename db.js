@@ -1,10 +1,13 @@
 const Database = require("better-sqlite3");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 
-const DATA_DIR = path.join(__dirname, "data");
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const RUNTIME_BASE_DIR = IS_VERCEL ? path.join(os.tmpdir(), "my_profile") : __dirname;
+const DATA_DIR = path.join(RUNTIME_BASE_DIR, "data");
 const DB_PATH = path.join(DATA_DIR, "profile.db");
-const LEGACY_JSON_PATH = path.join(DATA_DIR, "profile.json");
+const LEGACY_JSON_PATH = path.join(__dirname, "data", "profile.json");
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 

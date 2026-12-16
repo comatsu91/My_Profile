@@ -16,3 +16,7 @@ npm start
 ```
 - Halaman Input & Tambah Dokumen: `http://localhost:3000/form.html`
 - Halaman Profil, Pencarian & Cetak PDF: `http://localhost:3000`
+
+## Deploy ke Vercel
+Proyek ini dilengkapi dengan [vercel.json](vercel.json). Saat berjalan di Vercel (`process.env.VERCEL`), penyimpanan runtime SQLite dan file unggahan otomatis diarahkan ke direktori `/tmp/my_profile` karena filesystem utama Vercel bersifat *read-only*.
+> Catatan: Direktori `/tmp` pada serverless function bersifat sementara (ephemeral) dan ukuran payload upload serverless Vercel dibatasi hingga ~4,5 MB. Gunakan tombol **Unduh Cadangan Data (JSON)** secara berkala atau hubungkan ke database/storage cloud untuk persistensi permanen.

@@ -1,6 +1,7 @@
 const express = require("express");
 const multer = require("multer");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const crypto = require("crypto");
 
@@ -10,9 +11,11 @@ const { inferDocumentFields } = require("./documentInspector");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+const IS_VERCEL = Boolean(process.env.VERCEL);
 const ROOT_DIR = __dirname;
-const DATA_DIR = path.join(ROOT_DIR, "data");
-const UPLOADS_DIR = path.join(ROOT_DIR, "uploads");
+const RUNTIME_BASE_DIR = IS_VERCEL ? path.join(os.tmpdir(), "my_profile") : ROOT_DIR;
+const DATA_DIR = path.join(RUNTIME_BASE_DIR, "data");
+const UPLOADS_DIR = path.join(RUNTIME_BASE_DIR, "uploads");
 const PHOTO_DIR = path.join(UPLOADS_DIR, "photo");
 const DOCUMENTS_DIR = path.join(UPLOADS_DIR, "documents");
 
@@ -42,7 +45,7 @@ function sanitizeFilename(originalName) {
 function safeDeleteUploadedFile(relativeUrl, expectedBaseDir) {
   if (!relativeUrl || typeof relativeUrl !== "string") return;
   const normalized = relativeUrl.replace(/^\/+/, "");
-  const fullPath = path.resolve(ROOT_DIR, normalized);
+  const fullPath = path.resolve(RUNTIME_BASE_DIR, normalized);
   const resolvedBase = path.resolve(expectedBaseDir);
 
   if (!fullPath.startsWith(resolvedBase + path.sep)) return;
@@ -109,21 +112,13 @@ app.use(express.urlencoded({ extended: true }));
 // Sajikan file upload secara statis
 app.use("/uploads", express.static(UPLOADS_DIR));
 
-// Sajikan halaman frontend & aset spesifik tanpa mengekspos server.js, db.js, atau data/
-const PUBLIC_FILES = new Map([
-  ["/", "index.html"],
-  ["/index.html", "index.html"],
-  ["/form.html", "form.html"],
-  ["/styles.css", "styles.css"],
-  ["/app.js", "app.js"],
-  ["/form.js", "form.js"],
-]);
-
-PUBLIC_FILES.forEach((filename, routePath) => {
-  app.get(routePath, (_req, res) => {
-    res.sendFile(path.join(ROOT_DIR, filename));
-  });
-});
+// Sajikan halaman frontend & aset spesifik secara eksplisit agar terbaca oleh bundler Vercel
+app.get("/", (_req, res) => res.sendFile(path.join(ROOT_DIR, "index.html")));
+app.get("/index.html", (_req, res) => res.sendFile(path.join(ROOT_DIR, "index.html")));
+app.get("/form.html", (_req, res) => res.sendFile(path.join(ROOT_DIR, "form.html")));
+app.get("/styles.css", (_req, res) => res.sendFile(path.join(ROOT_DIR, "styles.css")));
+app.get("/app.js", (_req, res) => res.sendFile(path.join(ROOT_DIR, "app.js")));
+app.get("/form.js", (_req, res) => res.sendFile(path.join(ROOT_DIR, "form.js")));
 
 // GET /api/profile - Ambil seluruh data diri dan daftar dokumen dari SQLite
 app.get("/api/profile", (_req, res) => {
