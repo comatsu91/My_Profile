@@ -1,6 +1,6 @@
 # My Profile — Web Profil & Arsip Sertifikat
 
-Aplikasi web profil personal, pengelolaan sertifikat/magang/dokumen, pencarian per tahun, cetak PDF, serta penyimpanan database lokal **SQLite** menggunakan **Node.js + Express + Multer**.
+Aplikasi web profil personal, pengelolaan sertifikat/magang/dokumen, pencarian per tahun, cetak PDF, serta penyimpanan database lokal **SQLite (`sql.js` WebAssembly)** menggunakan **Node.js + Express + Multer**.
 
 ## Fitur Utama
 - **Data Diri & Foto Profil** (tanpa NIK untuk menjaga privasi).

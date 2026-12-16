@@ -120,6 +120,16 @@ app.get("/styles.css", (_req, res) => res.sendFile(path.join(ROOT_DIR, "styles.c
 app.get("/app.js", (_req, res) => res.sendFile(path.join(ROOT_DIR, "app.js")));
 app.get("/form.js", (_req, res) => res.sendFile(path.join(ROOT_DIR, "form.js")));
 
+// Pastikan database SQLite (sql.js) siap sebelum memproses rute API
+app.use("/api", async (_req, _res, next) => {
+  try {
+    await db.ready();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
+
 // GET /api/profile - Ambil seluruh data diri dan daftar dokumen dari SQLite
 app.get("/api/profile", (_req, res) => {
   res.json(db.getFullStore());
@@ -308,12 +318,19 @@ app.use((err, _req, res, _next) => {
 });
 
 if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`Server profil berjalan di http://localhost:${PORT}`);
-    console.log(`Database SQLite    : ${db.DB_PATH}`);
-    console.log(`Halaman form input : http://localhost:${PORT}/form.html`);
-    console.log(`Halaman tampilan   : http://localhost:${PORT}/`);
-  });
+  db.ready()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`Server profil berjalan di http://localhost:${PORT}`);
+        console.log(`Database SQLite    : ${db.DB_PATH}`);
+        console.log(`Halaman form input : http://localhost:${PORT}/form.html`);
+        console.log(`Halaman tampilan   : http://localhost:${PORT}/`);
+      });
+    })
+    .catch((err) => {
+      console.error("Gagal menginisialisasi database SQLite:", err);
+      process.exit(1);
+    });
 }
 
 module.exports = app;

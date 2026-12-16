@@ -10,7 +10,8 @@
           "form.html",
           "styles.css",
           "app.js",
-          "form.js"
+          "form.js",
+          "node_modules/sql.js/dist/sql-wasm.wasm"
         ]
       }
     }
