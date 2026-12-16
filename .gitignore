@@ -1,0 +1,16 @@
+node_modules/
+.env
+.DS_Store
+Thumbs.db
+
+# Database & data pribadi lokal (jangan di-commit ke GitHub)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.json
+
+# File unggahan foto & sertifikat lokal
+uploads/photo/*
+!uploads/photo/.gitkeep
+uploads/documents/*
+!uploads/documents/.gitkeep

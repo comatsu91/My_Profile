@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Personal &amp; Arsip Dokumen — My Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Toolbar Aksi Atas (Disembunyikan saat cetak) -->
+    <div class="top-action-bar no-print">
+      <div class="brand-title">
+        <span class="badge">Profil &amp; Portofolio</span>
+        <span class="field-help" id="lastSyncInfo">Memuat data dari server...</span>
+      </div>
+      <div class="header-actions">
+        <a href="/api/backup" class="btn btn-ghost" download>Unduh Cadangan Data (JSON)</a>
+        <button type="button" id="btnPrintPdf" class="btn btn-secondary">Cetak / Simpan PDF</button>
+        <a href="/form.html" class="btn btn-primary">Edit / Tambah Data</a>
+      </div>
+    </div>
+
+    <!-- Header Profil -->
+    <header class="card profile-hero-card" id="profileHero">
+      <div class="hero-main">
+        <div class="hero-avatar" id="heroAvatarWrap">
+          <img id="heroAvatarImg" alt="Foto profil" hidden />
+          <span id="heroInitials">?</span>
+        </div>
+
+        <div class="hero-summary">
+          <h1 id="heroName" class="empty-text">Data Diri Belum Diisi</h1>
+          <p id="heroRole" class="hero-role empty-text">Jabatan &bull; Instansi / Perusahaan</p>
+          <p id="heroEducation" class="hero-edu empty-text">Pendidikan Terakhir</p>
+          <p id="heroBio" class="hero-bio empty-text">
+            Silakan klik tombol &ldquo;Edit / Tambah Data&rdquo; untuk melengkapi biodata dan foto profil Anda.
+          </p>
+        </div>
+      </div>
+
+      <dl class="hero-meta-grid">
+        <div class="hero-meta-item">
+          <dt>Tempat, Tanggal Lahir</dt>
+          <dd id="heroBirth" class="empty-text">-</dd>
+        </div>
+        <div class="hero-meta-item">
+          <dt>Email</dt>
+          <dd id="heroEmail" class="empty-text">-</dd>
+        </div>
+        <div class="hero-meta-item">
+          <dt>Nomor HP / WhatsApp</dt>
+          <dd id="heroPhone" class="empty-text">-</dd>
+        </div>
+        <div class="hero-meta-item hero-meta-wide">
+          <dt>Alamat Domisili</dt>
+          <dd id="heroAddress" class="empty-text">-</dd>
+        </div>
+      </dl>
+    </header>
+
+    <!-- Bagian Arsip Sertifikat, Magang & Dokumen -->
+    <main class="card archive-section" aria-labelledby="archive-heading">
+      <div class="doc-list-header">
+        <div>
+          <h2 id="archive-heading">Sertifikat, Pengalaman Magang &amp; Dokumen</h2>
+          <p class="field-help" id="docResultSummary">Memuat dokumen...</p>
+        </div>
+      </div>
+
+      <!-- Kolom Pencarian & Filter (Disembunyikan saat cetak) -->
+      <div class="doc-toolbar no-print">
+        <div class="search-box">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Cari judul, penerbit/instansi, jenis, nomor sertifikat, atau tahun..."
+            aria-label="Cari dokumen"
+          />
+        </div>
+        <div class="filter-row">
+          <select id="filterType" aria-label="Filter jenis dokumen">
+            <option value="all">Semua Jenis</option>
+            <option value="Sertifikat">Sertifikat</option>
+            <option value="Magang">Magang</option>
+            <option value="Pelatihan/Seminar">Pelatihan/Seminar</option>
+            <option value="Penghargaan">Penghargaan</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+          <select id="filterYear" aria-label="Filter tahun terbit">
+            <option value="all">Semua Tahun</option>
+          </select>
+          <select id="sortOrder" aria-label="Urutan tahun terbit">
+            <option value="desc">Tahun Terbaru (2026 &rarr; Lama)</option>
+            <option value="asc">Tahun Terlama (Lama &rarr; Baru)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Daftar Dokumen Dikelompokkan per Tahun -->
+      <div id="docGroupsContainer" class="doc-groups" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <!-- Modal Pratinjau File Dokumen -->
+  <div id="docModal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modalDocTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalDocTitle">Pratinjau Dokumen</h3>
+          <p id="modalDocMeta" class="field-help"></p>
+        </div>
+        <div class="modal-actions">
+          <a id="modalDownloadLink" class="btn btn-secondary btn-sm" download>Unduh File</a>
+          <button type="button" id="btnCloseModal" class="btn btn-ghost btn-sm" aria-label="Tutup pratinjau">
+            Tutup
+          </button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalDocBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

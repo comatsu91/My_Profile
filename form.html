@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Input Data Diri &amp; Dokumen — My Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <div>
+        <span class="badge">Form Input Awal</span>
+        <h1>Kelola Data Diri &amp; Dokumen</h1>
+        <p class="subtitle">
+          Isi data diri, unggah foto profil, dan tambahkan sertifikat atau pengalaman magang ke penyimpanan lokal server.
+        </p>
+      </div>
+      <div class="header-actions">
+        <a href="/api/backup" class="btn btn-ghost">Unduh Cadangan JSON</a>
+        <a href="/" class="btn btn-primary">Lihat Halaman Profil &rarr;</a>
+      </div>
+    </header>
+
+    <main class="layout-grid form-page-grid">
+      <!-- Form 1: Data Diri & Foto Profil -->
+      <section class="card form-card" aria-labelledby="profile-form-heading">
+        <div class="doc-form-header">
+          <div>
+            <span class="badge">Bagian 1</span>
+            <h2 id="profile-form-heading">Form Data Diri &amp; Foto Profil</h2>
+          </div>
+          <span class="save-status" id="profileServerStatus" aria-live="polite">Memuat data...</span>
+        </div>
+
+        <form
+          id="profileForm"
+          action="/api/save-profile"
+          method="post"
+          enctype="multipart/form-data"
+          novalidate
+        >
+          <div class="form-section">
+            <div class="section-title-row">
+              <label for="photoInput" class="field-label">
+                Foto Profil
+                <span class="tag-optional" id="photoRequirementTag">Opsional</span>
+              </label>
+              <label class="toggle-required" title="Ubah status wajib/opsional untuk foto profil">
+                <input type="checkbox" id="togglePhotoRequired" />
+                <span>Jadikan Wajib</span>
+              </label>
+            </div>
+
+            <div class="photo-uploader" id="photoDropzone">
+              <div class="avatar-preview" id="avatarPreview">
+                <img id="avatarImage" alt="Pratinjau foto profil" hidden />
+                <div class="avatar-placeholder" id="avatarPlaceholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="photo-controls">
+                <p class="drop-hint">Seret &amp; lepas foto di sini, atau pilih file dari perangkat.</p>
+                <p class="field-help">Format: <strong>.jpg, .png, .webp</strong> (maks. 2 MB) &rarr; <code>uploads/photo</code></p>
+                <div class="photo-buttons">
+                  <label for="photoInput" class="btn btn-outline btn-sm">Pilih Foto</label>
+                  <button type="button" id="btnRemovePhoto" class="btn btn-danger-ghost btn-sm" hidden>
+                    Hapus Foto
+                  </button>
+                </div>
+                <input
+                  type="file"
+                  id="photoInput"
+                  name="fotoProfil"
+                  accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                  hidden
+                />
+                <p class="error-message" id="err-photo" role="alert"></p>
+              </div>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="fullName" class="field-label">
+                Nama Lengkap <span class="required-mark">*</span>
+              </label>
+              <input type="text" id="fullName" name="namaLengkap" placeholder="Contoh: Budi Santoso, S.Kom." required />
+              <p class="error-message" id="err-fullName" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="birthPlace" class="field-label">
+                Tempat Lahir <span class="required-mark">*</span>
+              </label>
+              <input type="text" id="birthPlace" name="tempatLahir" placeholder="Contoh: Bandung" required />
+              <p class="error-message" id="err-birthPlace" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="birthDate" class="field-label">
+                Tanggal Lahir <span class="required-mark">*</span>
+              </label>
+              <input type="date" id="birthDate" name="tanggalLahir" required />
+              <p class="error-message" id="err-birthDate" role="alert"></p>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="address" class="field-label">
+                Alamat Domisili <span class="required-mark">*</span>
+              </label>
+              <textarea
+                id="address"
+                name="alamatDomisili"
+                rows="3"
+                placeholder="Contoh: Jl. Diponegoro No. 22, Kota Bandung, Jawa Barat"
+                required
+              ></textarea>
+              <p class="error-message" id="err-address" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="field-label">
+                Email <span class="required-mark">*</span>
+              </label>
+              <input type="email" id="email" name="email" placeholder="nama@domain.com" required />
+              <p class="error-message" id="err-email" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="phone" class="field-label">
+                Nomor HP / WhatsApp <span class="required-mark">*</span>
+              </label>
+              <input type="tel" id="phone" name="nomorHp" placeholder="081234567890" required />
+              <p class="error-message" id="err-phone" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="education" class="field-label">
+                Pendidikan Terakhir <span class="required-mark">*</span>
+              </label>
+              <input
+                type="text"
+                id="education"
+                name="pendidikanTerakhir"
+                list="educationSuggestions"
+                placeholder="Contoh: S1 Teknik Informatika"
+                required
+              />
+              <datalist id="educationSuggestions">
+                <option value="SMA / SMK"></option>
+                <option value="D3"></option>
+                <option value="S1 / Sarjana"></option>
+                <option value="S2 / Magister"></option>
+                <option value="S3 / Doktor"></option>
+              </datalist>
+              <p class="error-message" id="err-education" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="institution" class="field-label">
+                Instansi / Perusahaan <span class="required-mark">*</span>
+              </label>
+              <input
+                type="text"
+                id="institution"
+                name="instansi"
+                placeholder="Contoh: PT Teknologi Nusantara"
+                required
+              />
+              <p class="error-message" id="err-institution" role="alert"></p>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="jobTitle" class="field-label">
+                Jabatan Saat Ini <span class="required-mark">*</span>
+              </label>
+              <input
+                type="text"
+                id="jobTitle"
+                name="jabatanSaatIni"
+                placeholder="Contoh: Frontend Developer"
+                required
+              />
+              <p class="error-message" id="err-jobTitle" role="alert"></p>
+            </div>
+
+            <div class="form-group full-width">
+              <div class="label-counter-row">
+                <label for="bio" class="field-label">
+                  Ringkasan Profil / Bio Singkat <span class="required-mark">*</span>
+                </label>
+                <span class="char-counter" id="bioCounter">0 / 500</span>
+              </div>
+              <textarea
+                id="bio"
+                name="bioSingkat"
+                rows="4"
+                maxlength="500"
+                placeholder="Deskripsikan latar belakang, keahlian utama, dan minat profesional Anda..."
+                required
+              ></textarea>
+              <p class="error-message" id="err-bio" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <span class="field-help">Tersimpan ke database SQLite (<code>data/profile.db</code>)</span>
+            <button type="submit" id="btnSaveProfile" class="btn btn-primary">Simpan Data Diri</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Form 2: Tambah Sertifikat / Magang / Dokumen Lainnya + Daftar Tersimpan -->
+      <div class="form-side-stack">
+        <section class="card form-card" aria-labelledby="doc-form-heading">
+          <div class="doc-form-header">
+            <div>
+              <span class="badge">Bagian 2</span>
+              <h2 id="doc-form-heading">Tambah Sertifikat / Magang / Dokumen</h2>
+            </div>
+          </div>
+
+          <form
+            id="documentForm"
+            action="/api/add-document"
+            method="post"
+            enctype="multipart/form-data"
+            novalidate
+          >
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <div class="section-title-row">
+                  <label for="docFileInput" class="field-label">
+                    1. Unggah File Sertifikat / Dokumen <span class="required-mark">*</span>
+                  </label>
+                  <span class="autofill-pill" id="docAutofillStatus">Isian otomatis aktif</span>
+                </div>
+                <div class="doc-uploader" id="docDropzone">
+                  <div class="doc-file-summary" id="docFileSummary" hidden>
+                    <div class="doc-file-thumb" id="docFileThumb">PDF</div>
+                    <div class="doc-file-meta">
+                      <strong id="docFileName">dokumen.pdf</strong>
+                      <span id="docFileSize">0 KB</span>
+                    </div>
+                    <button type="button" id="btnRemoveDocFile" class="btn btn-danger-ghost btn-sm">
+                      Hapus
+                    </button>
+                  </div>
+
+                  <div class="doc-drop-prompt" id="docDropPrompt">
+                    <p class="drop-hint">
+                      Seret &amp; lepas file sertifikat di sini — seluruh isian di bawah akan terisi otomatis.
+                    </p>
+                    <p class="field-help">Format: <strong>.pdf, .jpg, .png</strong> (maks. 10 MB) &rarr; <code>uploads/documents</code></p>
+                    <label for="docFileInput" class="btn btn-outline btn-sm">Pilih File Dokumen</label>
+                  </div>
+
+                  <input
+                    type="file"
+                    id="docFileInput"
+                    name="fileDokumen"
+                    accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+                    hidden
+                  />
+                </div>
+                <p class="error-message" id="err-docFile" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="docType" class="field-label">
+                  Jenis Dokumen <span class="required-mark">*</span>
+                </label>
+                <select id="docType" name="jenisDokumen" required>
+                  <option value="">-- Pilih Jenis --</option>
+                  <option value="Sertifikat">Sertifikat</option>
+                  <option value="Magang">Magang</option>
+                  <option value="Pelatihan/Seminar">Pelatihan/Seminar</option>
+                  <option value="Penghargaan">Penghargaan</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+                <p class="error-message" id="err-docType" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="docYear" class="field-label">
+                  Tahun Terbit <span class="required-mark">*</span>
+                </label>
+                <input
+                  type="number"
+                  id="docYear"
+                  name="tahunTerbit"
+                  min="1970"
+                  max="2100"
+                  step="1"
+                  placeholder="Contoh: 2025"
+                  required
+                />
+                <p class="error-message" id="err-docYear" role="alert"></p>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="docTitle" class="field-label">
+                  Judul / Nama Kegiatan / Posisi Magang <span class="required-mark">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="docTitle"
+                  name="judul"
+                  placeholder="Contoh: Frontend Developer Intern / Sertifikasi Cloud"
+                  required
+                />
+                <p class="error-message" id="err-docTitle" role="alert"></p>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="docIssuer" class="field-label">
+                  Penerbit / Instansi / Perusahaan <span class="required-mark">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="docIssuer"
+                  name="penerbit"
+                  placeholder="Contoh: Dicoding Indonesia / PT Telkom"
+                  required
+                />
+                <p class="error-message" id="err-docIssuer" role="alert"></p>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="docPeriod" class="field-label">
+                  Tanggal Terbit / Periode <span class="required-mark">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="docPeriod"
+                  name="tanggalPeriode"
+                  placeholder="Contoh: 15 Agu 2025 atau Jan - Jun 2025"
+                  required
+                />
+                <p class="error-message" id="err-docPeriod" role="alert"></p>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="docNotes" class="field-label">
+                  Nomor Sertifikat / Keterangan Tambahan <span class="tag-optional">Opsional</span>
+                </label>
+                <textarea
+                  id="docNotes"
+                  name="keterangan"
+                  rows="2"
+                  placeholder="Contoh: No. CERT-2025-88412 | Kompetensi React &amp; Node.js"
+                ></textarea>
+                <p class="error-message" id="err-docNotes" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <span class="field-help">Tersimpan ke database SQLite (<code>data/profile.db</code>)</span>
+              <button type="submit" id="btnAddDoc" class="btn btn-primary">Tambah Dokumen</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Ringkasan Dokumen Tersimpan -->
+        <section class="card" aria-labelledby="saved-docs-heading">
+          <div class="doc-list-header">
+            <div>
+              <h2 id="saved-docs-heading">Dokumen Tersimpan</h2>
+              <p class="field-help" id="savedDocsSummary">Memuat daftar dokumen...</p>
+            </div>
+            <a href="/" class="btn btn-secondary btn-sm">Buka Pencarian &amp; Cetak</a>
+          </div>
+          <div id="savedDocsList" class="saved-docs-compact"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="form.js"></script>
+</body>
+</html>
